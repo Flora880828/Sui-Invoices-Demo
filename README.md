@@ -1,20 +1,24 @@
-Sui Invoices — Demo
+# Sui Invoices — Demo
 
-一個在 Sui 鏈上建立、支付與錨定（anchor）發票的最小可行示範（MVP）。
+一個在 **Sui 鏈** 上建立、支付與錨定（anchor）發票的最小可行示範（MVP）。  
 支援兩條路徑：
-模式 A：最小路徑（不經 Seal，加密/金鑰管理略過，直接把原始 bytes 上傳 Walrus）
-模式 B：Seal + Walrus（先用 Seal 加密，再把密文上傳 Walrus，最後把 blobId 與發票鏈上狀態關聯）
 
-前端以 React + Vite，鏈上互動使用 @mysten/dapp-kit 與 @mysten/sui。
-大型檔案（或 JSON 原文）以 Walrus 儲存；選配 Seal 做閾值加解密與 Key Servers 驗證。
+- **模式 A：最小路徑**  
+  不經 Seal，加密/金鑰管理略過，直接把原始 bytes 上傳 Walrus  
+- **模式 B：Seal + Walrus**  
+  先用 Seal 加密，再把密文上傳 Walrus，最後把 `blobId` 與發票鏈上狀態關聯  
 
-⸻
+前端以 **React + Vite**，鏈上互動使用 **@mysten/dapp-kit** 與 **@mysten/sui**。  
+大型檔案（或 JSON 原文）以 **Walrus** 儲存；選配 **Seal** 做閾值加解密與 Key Servers 驗證。  
 
-架構與流程
+---
+
+## 架構與流程
+
+```text
 [使用者輸入欄位] → 組 Canonical JSON → (可選) Seal 加密 → Walrus 上傳
-  │                                        │
-  └────────────── 在 Sui 上產生 Invoice/更新狀態 ───────────→ Anchor blobId
-	•	Canonical JSON：以欄位（external_id, amount_mist, currency, due_date_ms）自動組合，唯讀展示。
+            │                                        │
+            └────────────── 在 Sui 上產生 Invoice/更新狀態 ───────────→ Anchor blobId
 	•	Seal（可選）：以 Key Servers（IDs 或 URLs）設定做閾值加密。
 	•	Walrus：寫入後取得 blobId；最終在鏈上對應的 Invoice 物件上紀錄 blobId（Anchor）。
 	•	On-chain：Registry → Invoice → Accept → Pay（選擇性）→ Anchor（模式 B）。
