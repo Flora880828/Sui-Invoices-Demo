@@ -1,0 +1,31 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+.cache/
+.vite/
+coverage/
+
+# Env files
+.env
+.env.local
+.env.*.local
+sui_e2e.env
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
+
+# VSCode
+.vscode/
+
+# Sui Move build
+Move.lock
+/build

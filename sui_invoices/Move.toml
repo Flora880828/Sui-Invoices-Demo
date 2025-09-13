@@ -1,0 +1,14 @@
+[package]
+name = "sui_invoices"
+version = "0.0.1"
+edition = "legacy"
+
+# 正常開發先不要加 published-at；發佈後再貼回來做升級用
+# published-at = "0x<你的套件ID>"
+
+[addresses]
+sui_invoices = "0x0"
+
+[dev-addresses]
+# 測試要用的短名可以放在這
+# alice = "0xA11CE"
